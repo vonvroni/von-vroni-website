@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Natürliche, emotionale Fotografie für Hochzeiten, Paare und die besonderen Momente im Leben. Von Vroni – Von mir. Von Herzen.">
   <title>von vroni. – Von mir. Von Herzen.</title>
-
   <link rel="icon" type="image/png" href="bilder/flavicon-ehrenpreis.png">
   <link rel="apple-touch-icon" href="bilder/flavicon-ehrenpreis.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-
   <style>
     :root {
       --cream: #f6f2eb;
@@ -24,228 +21,360 @@
       --serif: "Playfair Display", Georgia, serif;
       --sans: "DM Sans", Arial, sans-serif;
     }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 400; }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 5px; background: var(--ink); }
+    header { position: sticky; top: 0; z-index: 10; background: #faf4ee; border-bottom: 1px solid rgba(38,59,56,.10); }
+  .nav {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 10px 30px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
 
-    * {
-      box-sizing: border-box;
+.brand {
+  display: flex;
+  align-items: center;
+  width: 620px;
+  flex: 0 0 auto;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+}
+    .footer-logo { width: 180px; max-width: 42vw; height: auto; display: block; margin: 0 auto 18px; }
+    .navlinks { display: flex; gap: 30px; align-items: center; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .navlinks a { padding: 8px 0; }
+    .navlinks a:hover { color: #9a8069; }
+    .menu-button { display: none; border: 0; background: none; color: var(--ink); font: inherit; font-size: 25px; cursor: pointer; }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1.02fr .98fr; background: var(--cream); }
+    .hero-copy { padding: 105px 7vw 90px max(7vw, calc((100vw - 1240px)/2)); display: flex; flex-direction: column; justify-content: center; }
+    .eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: 2.5px; color: #8a806f; margin-bottom: 25px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font: 400 clamp(58px, 7vw, 100px)/.98 var(--serif); letter-spacing: -3px; margin-bottom: 28px; }
+    h1 em { font-weight: 400; color: #9a8069; }
+    .hero-tagline { font: 400 21px/1.5 var(--serif); margin-bottom: 18px; }
+    .hero-text { max-width: 390px; color: #666d65; line-height: 1.8; font-size: 14px; }
+    .button { display: inline-block; align-self: flex-start; margin-top: 22px; padding: 15px 23px; border: 1px solid var(--ink); font-size: 10px; text-transform: uppercase; letter-spacing: 1.8px; transition: .2s; }
+    .button:hover { background: var(--ink); color: white; }
+  .photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #d7d2c8;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+object-position: center;
+  object-position: center;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  color: rgba(38,59,56,.7);
+  background: linear-gradient(135deg,#d9d5cb,#b9c0b4);
+  font: 18px/1.5 var(--serif);
+}
+
+.photo-placeholder small {
+  display: block;
+  font: 10px var(--sans);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.photo.has-image .photo-placeholder {
+  display: none;
+}
+    .section { max-width: 1120px; margin: auto; padding: 115px 6vw; }
+    .intro { text-align: center; max-width: 760px; }
+    .intro h2, .section-heading { font: 400 clamp(36px,4.4vw,58px)/1.13 var(--serif); letter-spacing: -1px; }
+    .intro p { color: var(--muted); line-height: 1.9; font-size: 14px; max-width: 620px; margin: 24px auto 0; }
+    .small-rule { width: 45px; height: 1px; background: #a78c72; margin: 28px auto; }
+    .services-wrap { background: var(--cream); }
+    .services { max-width: 1120px; margin: auto; padding: 100px 6vw 110px; }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
+    .section-top p { max-width: 330px; color: var(--muted); font-size: 13px; line-height: 1.8; margin-bottom: 8px; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .card-photo { aspect-ratio: 4/5; position: relative; overflow: hidden; background: #d4d0c6; }
+    .card-photo .photo-placeholder { background: linear-gradient(145deg,#d8d1c5,#aeb8aa); }
+    .card:nth-child(2) .photo-placeholder { background: linear-gradient(145deg,#d8c9bd,#b4a99d); }
+    .card:nth-child(3) .photo-placeholder { background: linear-gradient(145deg,#d6d7ce,#aab2a7); }
+    .card h3 { font: 400 27px var(--serif); margin: 22px 0 8px; }
+    .card p { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 0; }
+    .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%; align-items: center; }
+    .about-photo { aspect-ratio: 4/5; max-height: 570px; }
+    .about-copy .section-heading { margin-bottom: 24px; }
+    .about-copy p { color: var(--muted); line-height: 1.9; font-size: 14px; }
+    .portfolio { background: #f7f5f0; }
+    .portfolio-inner { max-width: 1120px; padding: 100px 6vw 110px; margin: auto; }
+ .gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 260px 260px 260px;
+  gap: 18px;
+  align-items: stretch;
+}
+}
+
+.gallery .photo:nth-child(1) {
+  grid-column: 1 / 4;
+  grid-row: 1 / 3;
+}
+
+.gallery .photo:nth-child(2) {
+  grid-column: 4 / 7;
+  grid-row: 1 / 2;
+}
+
+.gallery .photo:nth-child(3) {
+  grid-column: 4 / 7;
+  grid-row: 2 / 3;
+}
+
+.gallery .photo:nth-child(4) {
+  grid-column: 1 / 4;
+  grid-row: 3 / 4;
+}
+
+.gallery .photo:nth-child(5) {
+  grid-column: 4 / 7;
+  grid-row: 3 / 4;
+}
+    .gallery .photo-placeholder { font-size: 15px; }
+    .quote { text-align: center; max-width: 760px; margin: auto; padding: 110px 6vw; }
+    .quote blockquote { font: 400 clamp(29px,4vw,47px)/1.3 var(--serif); margin: 0; }
+    .quote p { margin: 25px 0 0; color: #8a806f; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; }
+    .contact { background: var(--ink); color: var(--paper); text-align: center; padding: 100px 6vw 105px; }
+    .contact .eyebrow { color: #c7b6a3; }
+    .contact h2 { font: 400 clamp(40px,5vw,65px)/1.1 var(--serif); margin-bottom: 20px; }
+    .contact p { color: #d0d5ce; line-height: 1.8; font-size: 14px; }
+    .contact .button { border-color: #e8e4db; color: white; }
+    .contact .button:hover { background: white; color: var(--ink); }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 25px 6vw; background: #1d302d; color: #d4d8d0; font-size: 10px; letter-spacing: 1px; }
+    footer a { margin-left: 18px; }
+    @media (max-width: 760px) {
+      .nav { padding: 15px 6vw; }
+      .brand { width: 220px; }
+.brand img { max-height: 75px; }
+      .menu-button { display: block; }
+      .navlinks { display: none; position: absolute; top: 62px; left: 0; right: 0; background: var(--paper); padding: 20px 6vw 25px; flex-direction: column; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--line); }
+      .navlinks.open { display: flex; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 75px 8vw 65px; }
+      .hero .photo { min-height: 460px; }
+      .section { padding: 80px 8vw; }
+      .services { padding: 80px 8vw; }
+      .section-top { display: block; }
+      .cards { grid-template-columns: 1fr; gap: 38px; }
+      .card-photo { aspect-ratio: 5/4; }
+      .about { grid-template-columns: 1fr; gap: 42px; }
+      .about-photo { max-height: 480px; }
+      .portfolio-inner { padding: 80px 8vw; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 170px 170px; }
+      .gallery .photo:first-child { grid-column: span 2; grid-row: auto; }
+      .quote { padding: 80px 8vw; }
+      footer { flex-direction: column; text-align: center; }
+      footer a { margin: 0 8px; }
     }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="brand" href="#start" aria-label="von vroni – Startseite"><img src="bilder/logo-von-vroni.png" alt="von vroni. – Von mir. Von Herzen."></a>
+      <button class="menu-button" aria-label="Menü öffnen" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#fotografie" onclick="closeMenu()">Fotografie</a>
+        <a href="#ueber-mich" onclick="closeMenu()">Über mich</a>
+        <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+        <a href="#kontakt" onclick="closeMenu()">Kontakt</a>
+      </div>
+    </nav>
+  </header>
 
-    html {
-      scroll-behavior: smooth;
+  <main>
+    <section class="hero" id="start">
+      <div class="hero-copy">
+        <div class="eyebrow">Fotografie mit Gefühl · Bayern & überall dort, wo Geschichten entstehen</div>
+        <h1>von<br><em>vroni.</em></h1>
+        <div class="hero-tagline">Von mir. Von Herzen.</div>
+        <p class="hero-text">Für echte Begegnungen, leise Augenblicke und all die kleinen Dinge, die am Ende ganz groß sind.</p>
+        <a class="button" href="#portfolio">Momente entdecken</a>
+      </div>
+      <div class="photo">
+       <img src="bilder/Titelbild.jpg" alt="Emotionaler Moment – von vroni Fotografie" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+       <div class="photo-placeholder">Hier kommt dein großes Titelbild hin<small>bilder/7S8A0698.jpg</small></div>
+      </div>
+    </section>
+
+    <section class="section intro">
+      <div class="eyebrow">Schön, dass du da bist</div>
+      <h2>Manche Momente verdienen es,<br><em>für immer zu bleiben.</em></h2>
+      <div class="small-rule"></div>
+      <p>Ich glaube an Bilder, die sich echt anfühlen. An ungestellte Nähe, an ehrliches Lachen und an Erinnerungen, die auch Jahre später noch ein kleines Kribbeln auslösen. Genau solche Geschichten möchte ich für dich festhalten.</p>
+    </section>
+
+    <section class="services-wrap" id="fotografie">
+      <div class="services">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">Was ich für dich festhalte</div>
+            <h2 class="section-heading">Geschichten in<br>all ihren Facetten.</h2>
+          </div>
+          <p>Ob großes Ja oder kleiner Alltagszauber – es geht nicht um perfekte Posen, sondern um das, was euch ausmacht.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-photo photo">
+              <img src="bilder/Hochzeitspaar01.jpg" alt="Hochzeitsfotografie" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+              <div class="photo-placeholder">Hochzeitsfoto<small>bilder/Hochzeitspaar01.jpg</small></div>
+            </div>
+            <h3>Hochzeiten</h3>
+            <p>Die großen Gefühle, die kleinen Details und alles dazwischen – eure Geschichte, so wie sie wirklich ist.</p>
+          </article>
+          <article class="card">
+            <div class="card-photo photo">
+              <img src="bilder/paar-01.jpg" alt="Paarfotografie" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+              <div class="photo-placeholder">Paarfoto<small>bilder/paar-01.jpg</small></div>
+            </div>
+            <h3>Paare & Portraits</h3>
+            <p>Ein bisschen Zeit füreinander, draußen in der Natur und ganz ohne Druck, jemand anderes sein zu müssen.</p>
+          </article>
+          <article class="card">
+            <div class="card-photo photo">
+              <img src="bilder/baby-01.jpg" alt="Familienfotografie" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+              <div class="photo-placeholder">Familienfoto<small>bilder/baby-01.jpg</small></div>
+            </div>
+            <h3>Familie & Baby</h3>
+            <p>Neue Kapitel, vertraute Umarmungen und die kleinen Eigenheiten, die eure Familie einzigartig machen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="ueber-mich">
+      <div class="about-photo photo">
+        <img src="bilder/vroni.jpg" alt="Vroni – Fotografin" onload="this.parentElement.classList.add('has-image')" onerror="this.style.display='none'">
+        <div class="photo-placeholder">Hier kommt ein Foto von dir hin<small>bilder/vroni.jpg</small></div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">Ein paar Worte zu mir</div>
+        <h2 class="section-heading">Hallo, ich bin Vroni.</h2>
+        <p>Ich mag das echte Leben – draußen sein, gemeinsam lachen und die Momente, die man nicht planen kann. Mit meiner Kamera möchte ich nicht einfach nur zeigen, wie etwas ausgesehen hat, sondern wie es sich angefühlt hat.</p>
+        <p>Mir ist wichtig, dass du dich vor meiner Kamera wohlfühlst. Du musst nichts können und nichts darstellen. Wir nehmen uns Zeit, lassen Raum für Natürlichkeit und machen Bilder, in denen du dich wiedererkennst.</p>
+        <a class="button" href="#kontakt">Lern mich kennen</a>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="portfolio-inner">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow">Ein kleiner Einblick</div>
+            <h2 class="section-heading">Augenblicke, die bleiben.</h2>
+          </div>
+          <p>Ein paar Geschichten und Lieblingsmomente. Mehr davon gibt es bald hier zu entdecken.</p>
+        </div>
+        <div class="gallery">
+<div class="photo">
+  <img src="/bilder/7S8A0698.jpg"
+       alt="Hochzeitsmoment"
+       onload="console.log('Bild geladen!'); this.parentElement.classList.add('has-image')"
+       onerror="console.log('Bildfehler!'); this.parentElement.classList.add('image-error')">
+
+  <div class="photo-placeholder">
+    Portfolio-Bild 1
+    <small>7S8A0698.jpg</small>
+  </div>
+</div>
+
+  <div class="photo">
+    <img src="bilder/IMG_3681.jpg" alt="Portfolio – Lieblingsmoment 2"
+         onload="this.parentElement.classList.add('has-image')"
+         onerror="this.style.display='none'">
+    <div class="photo-placeholder">Portfolio-Bild 2<small>bilder/IMG_3681.jpg</small></div>
+  </div>
+
+  <div class="photo">
+    <img src="bilder/IMG_6510.jpg" alt="Portfolio – Lieblingsmoment 3"
+         onload="this.parentElement.classList.add('has-image')"
+         onerror="this.style.display='none'">
+    <div class="photo-placeholder">Portfolio-Bild 3<small>bilder/IMG_6510.jpg</small></div>
+  </div>
+
+  <div class="photo">
+    <img src="bilder/IMG_6538.jpg" alt="Portfolio – Lieblingsmoment 4"
+         onload="this.parentElement.classList.add('has-image')"
+         onerror="this.style.display='none'">
+    <div class="photo-placeholder">Portfolio-Bild 4<small>bilder/IMG_6538.jpg</small></div>
+  </div>
+
+  <div class="photo">
+    <img src="bilder/IMG_5374-2.jpg" alt="Portfolio – Lieblingsmoment 5"
+         onload="this.parentElement.classList.add('has-image')"
+         onerror="this.style.display='none'">
+    <div class="photo-placeholder">Portfolio-Bild 5<small>bilder/IMG_5374-2.jpg</small></div>
+  </div>
+</div>
+        </div>
+</section>
+
+    <section class="quote">
+      <blockquote>„Nicht für das perfekte Bild. Für das Gefühl, das bleibt.“</blockquote>
+      <p>von vroni. · Von mir. Von Herzen.</p>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="eyebrow">Deine Geschichte beginnt hier</div>
+      <h2>Lass uns Erinnerungen<br>festhalten.</h2>
+      <p>Du hast eine Idee, einen Anlass oder einfach Lust auf schöne Bilder?<br>Ich freue mich darauf, von dir zu hören.</p>
+      <a class="button" href="mailto:hallo@vonvroni.de">Schreib mir</a>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> von vroni. · Von mir. Von Herzen.</div>
+    <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    function toggleMenu() {
+      const menu = document.getElementById("navlinks");
+      const button = document.querySelector(".menu-button");
+      menu.classList.toggle("open");
+      button.setAttribute("aria-expanded", menu.classList.contains("open"));
     }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-weight: 400;
+    function closeMenu() {
+      document.getElementById("navlinks").classList.remove("open");
+      document.querySelector(".menu-button").setAttribute("aria-expanded", "false");
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .topline {
-      height: 5px;
-      background: var(--ink);
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: #faf4ee;
-      border-bottom: 1px solid rgba(38,59,56,.10);
-    }
-
-    .nav {
-      max-width: none;
-      width: 100%;
-      margin: 0;
-      padding: 10px 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      width: 620px;
-      flex: 0 0 auto;
-    }
-
-    .brand img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 200px;
-      object-fit: contain;
-    }
-
-    .footer-logo {
-      width: 180px;
-      max-width: 42vw;
-      height: auto;
-      display: block;
-      margin: 0 auto 18px;
-    }
-
-    .navlinks {
-      display: flex;
-      gap: 30px;
-      align-items: center;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .navlinks a {
-      padding: 8px 0;
-    }
-
-    .navlinks a:hover {
-      color: #9a8069;
-    }
-
-    .menu-button {
-      display: none;
-      border: 0;
-      background: none;
-      color: var(--ink);
-      font: inherit;
-      font-size: 25px;
-      cursor: pointer;
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 690px;
-      display: grid;
-      grid-template-columns: 1.02fr .98fr;
-      background: var(--cream);
-    }
-
-    .hero-copy {
-      padding: 105px 7vw 90px max(7vw, calc((100vw - 1240px)/2));
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-      color: #8a806f;
-      margin-bottom: 25px;
-    }
-
-    h1, h2, h3, p {
-      margin-top: 0;
-    }
-
-    h1 {
-      font: 400 clamp(58px, 7vw, 100px)/.98 var(--serif);
-      letter-spacing: -3px;
-      margin-bottom: 28px;
-    }
-
-    h1 em {
-      font-weight: 400;
-      color: #9a8069;
-    }
-
-    .hero-tagline {
-      font: 400 21px/1.5 var(--serif);
-      margin-bottom: 18px;
-    }
-
-    .hero-text {
-      max-width: 390px;
-      color: #666d65;
-      line-height: 1.8;
-      font-size: 14px;
-    }
-
-    .button {
-      display: inline-block;
-      align-self: flex-start;
-      margin-top: 22px;
-      padding: 15px 23px;
-      border: 1px solid var(--ink);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      transition: .2s;
-    }
-
-    .button:hover {
-      background: var(--ink);
-      color: white;
-    }
-
-    /* BILDER – GRUNDEINSTELLUNG */
-
-    .photo {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #d7d2c8;
-    }
-
-    .photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      position: absolute;
-      inset: 0;
-    }
-
-    .photo-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 25px;
-      color: rgba(38,59,56,.7);
-      background: linear-gradient(135deg,#d9d5cb,#b9c0b4);
-      font: 18px/1.5 var(--serif);
-    }
-
-    .photo-placeholder small {
-      display: block;
-      font: 10px var(--sans);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-top: 8px;
-    }
-
-    .photo.has-image .photo-placeholder {
-      display: none;
-    }
-
-    /* INTRO */
-
-    .section {
-      max-width: 1120px;
-      margin: auto;
-      padding: 115px 6vw;
-    }
-
-    .intro {
-      text-align: center;
-      max-width: 760px;
-    }
-
-    .intro h2,
-    .section-heading {
-      font: 400 clamp(36px,4.4vw,58px)/1.
+  </script>
+</body>
+</html>
