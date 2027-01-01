@@ -134,11 +134,13 @@ object-position: center;
     .about-copy p { color: var(--muted); line-height: 1.9; font-size: 14px; }
     .portfolio { background: #f7f5f0; }
     .portfolio-inner { max-width: 1120px; padding: 100px 6vw 110px; margin: auto; }
-  .gallery {
+ .gallery {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   grid-template-rows: 260px 260px 260px;
   gap: 18px;
+  align-items: stretch;
+}
 }
 
 .gallery .photo:nth-child(1) {
