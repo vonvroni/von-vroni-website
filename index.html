@@ -132,13 +132,37 @@
     .about-copy p { color: var(--muted); line-height: 1.9; font-size: 14px; }
     .portfolio { background: #f7f5f0; }
     .portfolio-inner { max-width: 1120px; padding: 100px 6vw 110px; margin: auto; }
-    .gallery {
+   .gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 350px;
-  gap: 20px;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 110px;
+  gap: 18px;
 }
-    .gallery .photo:first-child { grid-row: span 2; }
+
+.gallery .photo:nth-child(1) {
+  grid-column: span 3;
+  grid-row: span 4;
+}
+
+.gallery .photo:nth-child(2) {
+  grid-column: span 3;
+  grid-row: span 3;
+}
+
+.gallery .photo:nth-child(3) {
+  grid-column: span 2;
+  grid-row: span 3;
+}
+
+.gallery .photo:nth-child(4) {
+  grid-column: span 2;
+  grid-row: span 3;
+}
+
+.gallery .photo:nth-child(5) {
+  grid-column: span 2;
+  grid-row: span 3;
+}
     .gallery .photo-placeholder { font-size: 15px; }
     .quote { text-align: center; max-width: 760px; margin: auto; padding: 110px 6vw; }
     .quote blockquote { font: 400 clamp(29px,4vw,47px)/1.3 var(--serif); margin: 0; }
